@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.xlsx
+*.pdf
+*.doc*
+.env*
+.DS_Store
+*backup*.json
+Open-Jobflow.private.html
