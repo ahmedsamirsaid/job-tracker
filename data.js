@@ -12,44 +12,6 @@ export const empty = () => ({
   jobs: [],
   resumes: [],
 });
-export function demo() {
-  const names = ["Alex", "Jamie"];
-  const resumes = names.flatMap((_, owner) =>
-    ["Engineering", "Design", "Data"].map((name) => ({
-      id: crypto.randomUUID(),
-      name,
-      owner,
-      url: "",
-    })),
-  );
-  const jobs = [
-    ["Stripe", "Frontend Engineer", "San Francisco, CA", "Hybrid", 0, 0],
-    ["Notion", "Product Designer", "New York, NY", "On-site", 1, 1],
-    ["Spotify", "Data Scientist", "London, UK", "Hybrid", 0, 2],
-    ["GitHub", "DevOps Engineer", "United States", "Remote", 0, 0],
-    ["Figma", "UI/UX Designer", "United States", "Remote", 1, 1],
-    ["Airbnb", "Software Engineer", "San Francisco, CA", "Hybrid", 0, 0],
-    ["Vercel", "Design Engineer", "Worldwide", "Remote", 1, 1],
-    ["Linear", "Full Stack Engineer", "Europe", "Remote", 0, 0],
-    ["Google", "UX Researcher", "London, UK", "Hybrid", 1, 1],
-    ["Dropbox", "Backend Engineer", "United States", "Remote", 0, 0],
-    ["Shopify", "Product Designer", "Canada", "Remote", 1, 1],
-    ["Discord", "Software Engineer", "San Francisco, CA", "On-site", 0, 0],
-    ["Uber", "Data Analyst", "Amsterdam, NL", "Hybrid", 1, 2],
-  ].map(([company, role, location, mode, owner, r], i) => ({
-    id: crypto.randomUUID(),
-    company,
-    role,
-    location,
-    mode,
-    owner,
-    resume: resumes[owner * 3 + r].id,
-    stage: stages[i < 4 ? 0 : i < 7 ? 1 : i < 10 ? 2 : i < 12 ? 3 : 4],
-    fit: [2, 4, 8, 11].includes(i) ? "Medium" : "Strong",
-    date: new Date(Date.now() - 86400000 * (i + 1)).toISOString().slice(0, 10),
-  }));
-  return { jobs, names, resumes, demo: true };
-}
 export async function readExcel(file) {
   const files = unzipSync(new Uint8Array(await file.arrayBuffer()), {
     filter: (f) => f.name.startsWith("xl/") && f.originalSize < 5000000,

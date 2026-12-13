@@ -20,26 +20,30 @@ try {
   const count = () => p.locator("article").count();
   await p.goto("http://127.0.0.1:4173");
   await p.waitForTimeout(500);
-  await p.screenshot({ path: "/private/tmp/flow.png" });
-  assert.equal(await count(), 13);
+  const initial = existsSync("Job tracker.xlsx") ? 40 : 0;
+  assert.equal(await count(), initial);
   assert.equal(await p.inputValue("#member"), "");
-  await p.locator("article").first().dragTo(p.locator(".c2 .lanehead"));
-  assert.equal(await p.locator(".c2 article").count(), 4);
+  const before = await p.locator(".c2 article").count();
+  if (initial) {
+    await p.locator("article").first().dragTo(p.locator(".c2 .lanehead"));
+    assert.equal(await p.locator(".c2 article").count(), before + 1);
+  }
   await click("add");
   await p.fill("[name=role]", "Engineer");
   await p.fill("[name=company]", "Test");
   await p.click("dialog .primary");
   await p.reload();
   await p.waitForSelector("article");
-  assert.equal(await count(), 14);
+  assert.equal(await count(), initial + 1);
   await p.setViewportSize({ width: 390, height: 844 });
-  await p.screenshot({ path: "/private/tmp/mobile.png" });
+
   assert(await p.evaluate(() => document.documentElement.scrollWidth <= 390));
   await click("page2");
+  const resumes = await p.locator(".entry").count();
   await click("resume");
   await p.fill("[name=name]", "AI");
   await p.click("dialog .primary");
-  assert.equal(await p.locator(".entry").count(), 7);
+  assert.equal(await p.locator(".entry").count(), resumes + 1);
   await click("page0");
   if (existsSync("Job tracker.xlsx")) {
     await click("settings");

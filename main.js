@@ -145,7 +145,7 @@ function logo(company) {
 function render() {
   $("header").innerHTML =
     `<div class="brand"><svg width="33" height="33" viewBox="0 0 32 32" fill="#5059e8"><path d="M2 8Q2 4 6 4H30L25 11H2ZM2 14H23L18 21H2ZM2 24H16L11 31H6Q2 31 2 27Z"/></svg>Jobflow</div><nav>${pages.map((p, i) => button("page" + i, p, [Columns3, Search, FileText][i], page === i ? "active" : "")).join("")}</nav><aside>${button("settings", "", Settings, "plain", "Workspace settings")}<button data-act="settings" class="pair" aria-label="Team members">${avatar(0) + avatar(1)}</button></aside>`;
-  main.innerHTML = `<section><h1>${["Job tracker", "Find jobs", "Resumes"][page]}</h1>${db.demo ? button("sheet", "Import Excel", Upload, "demo", "Import your workbook") : ""}${page === 1 ? "" : button(page ? "resume" : "add", page ? "Add resume" : "Add job", Plus, "primary")}</section><div id="workspace"></div>`;
+  main.innerHTML = `<section><h1>${["Job tracker", "Find jobs", "Resumes"][page]}</h1>${db.demo || !db.jobs.length ? button("sheet", "Import Excel", Upload, "demo", "Import your workbook") : ""}${page === 1 ? "" : button(page ? "resume" : "add", page ? "Add resume" : "Add job", Plus, "primary")}</section><div id="workspace"></div>`;
   if (page === 1) return findJobs();
   if (page === 2) return resumes();
   $("#workspace").innerHTML =
@@ -538,7 +538,7 @@ async function start() {
     if (!cloud && location.hash.startsWith("#launch=") && window.opener) {
       const nonce = location.hash.slice(8);
       history.replaceState(null, "", location.pathname);
-      if (!db.demo || s.revision !== 0) {
+      if (db.jobs.length || s.revision !== 0) {
         notify("Opened your saved board");
         window.opener = null;
       } else {
@@ -559,7 +559,7 @@ async function start() {
             const data = validate(await readExcel(file));
             if (
               state.revision === 0 &&
-              db.demo &&
+              !db.jobs.length &&
               confirm(
                 "Open " +
                   data.jobs.length +

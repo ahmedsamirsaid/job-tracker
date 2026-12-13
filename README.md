@@ -6,7 +6,7 @@ A two-person application board for GitHub Pages. Search external job boards, sav
 
 Use Node 24. Run `npm ci`, `npm run build`, then `npm run preview -- --host 127.0.0.1`. For development use `npm run dev`.
 
-With no configuration, the site starts with fictional examples. In the gear menu choose **Start fresh** before entering real jobs or **Import Excel** to replace the demo. Local changes live only in this browser on this site and path. Export JSON before changing browsers or switching to team mode. Backups contain private data in plain text.
+On localhost, the preview loads Job tracker.xlsx automatically for new boards and untouched samples. Existing edits are preserved. Use **Import Excel** to replace a saved board. Local changes live only in this browser on this site and path. Export JSON before changing browsers or switching to team mode. Backups contain private data in plain text.
 
 ## Two-person sync
 
@@ -42,6 +42,6 @@ Run `node database.test.mjs` for a local PostgreSQL policy check with simulated 
 
 ## Open the private workbook on Pages
 
-[Visit Jobflow](https://ahmedsamirsaid.github.io/job-tracker/) and click **Import Excel** to load your own file. A fresh browser shows example jobs until you import.
+[Visit Jobflow](https://ahmedsamirsaid.github.io/job-tracker/) and click **Import Excel** to load your own file. A fresh browser starts empty until you import.
 
 You can also run `node launcher.mjs` alongside Job tracker.xlsx to generate Open-Jobflow.private.html. Open that file locally and click **Open my tracker**. It passes the workbook to the Pages tab in your browser on first use. It preserves a previously saved board. The generated HTML includes a full copy of the workbook. Keep it private. Regenerate it after spreadsheet changes and use Settings → Import Excel to deliberately replace existing data.

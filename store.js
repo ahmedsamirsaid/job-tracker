@@ -1,4 +1,4 @@
-import { demo } from "./data";
+import { empty, readExcel } from "./data";
 const url = import.meta.env.VITE_SUPABASE_URL,
   key = import.meta.env.VITE_SUPABASE_KEY;
 export const cloud = !!(url && key);
@@ -18,11 +18,26 @@ export async function logout() {
 }
 export async function load() {
   if (!cloud) {
-    if (!localStorage.getItem(localKey))
-      localStorage.setItem(
-        localKey,
-        JSON.stringify({ revision: 0, data: demo() }),
-      );
+    const raw = localStorage.getItem(localKey);
+    const saved = JSON.parse(raw);
+    if (saved && !(saved.data.demo && saved.revision === 0)) return saved;
+    let data = empty();
+    if (["localhost", "127.0.0.1"].includes(location.hostname)) {
+      const result = await fetch("./local-workbook", {
+        headers: { "X-Jobflow": "local" },
+      });
+      if (
+        result.ok &&
+        result.headers.get("Content-Type")?.includes("spreadsheetml")
+      )
+        data = await readExcel(result);
+      else if (result.status !== 404)
+        throw Error(
+          "Unable to read the local workbook. Check the preview server.",
+        );
+    }
+    if (localStorage.getItem(localKey) === raw)
+      localStorage.setItem(localKey, JSON.stringify({ revision: 0, data }));
     return JSON.parse(localStorage.getItem(localKey));
   }
   if (!(await client.auth.getSession()).data.session) return null;
