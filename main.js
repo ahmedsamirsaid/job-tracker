@@ -345,8 +345,8 @@ async function findJobs() {
   }
   root.innerHTML = `<div id="openings"><p role="status">Checking openings…</p></div><details class="external"><summary>Search other job boards</summary><div class="finder">${input("keywords", "Job title or skills", "Software Engineer") + input("place", "Location", "Egypt")}<div id="sites"></div>${publicOnly() ? "" : button("capture", "Add job", Plus, "primary")}</div></details>`;
   function update() {
-    const q = encodeURIComponent($("[name=keywords]").value),
-      l = encodeURIComponent($("[name=place]").value);
+    const q = encodeURIComponent($(".finder [name=keywords]").value),
+      l = encodeURIComponent($(".finder [name=place]").value);
     $("#sites").innerHTML =
       link(
         "https://www.linkedin.com/jobs/search/?keywords=" +
@@ -369,6 +369,7 @@ async function findJobs() {
     if (!root.isConnected) return;
     feed = data;
     const total = Object.keys(feed.checks).length;
+    const newlyFound = feed.jobs.filter((j) => j.found === feed.checked).length;
     box.innerHTML = `<div class="feedmeta"><p>Checked ${esc(feed.checked)} · ${total - feed.failed.length} of ${total} employer boards updated</p>${feed.failed.length ? `<details><summary>Refresh issues (${feed.failed.length})</summary><p>Last known jobs retained where available. ${feed.failed.map(esc).join(", ")}</p></details>` : ""}<p>Check location and visa requirements on each posting. Remote roles may be country-specific.</p></div>
    <form id="leadFilters">
    ${input("keywords", "Role or company", leadFilters.keywords, "search", 'placeholder="AI, backend, Python…"')}
@@ -379,7 +380,7 @@ async function findJobs() {
      "First found",
      [
        ["", "Any time"],
-       ["latest", "Latest day"],
+       ["latest", "Latest day (" + newlyFound + ")"],
        ["week", "Past 7 days"],
      ],
      leadFilters.period,
@@ -544,11 +545,20 @@ async function act(a) {
     const lead = feed.jobs.find((j) => j.id === a.slice(6));
     if (!lead || publicOnly()) return;
     const { company, role, location, url, mode, id } = lead;
+    const locations = location.split(" · ");
+    const preferred = leadFilters.place.trim().toLowerCase() || "egypt";
+    const selected =
+      locations.find((x) => x.toLowerCase().includes(preferred)) ||
+      locations[0];
     return job({
       leadId: id,
       company,
       role,
-      location,
+      location: locations.length > 3 ? selected : location,
+      notes:
+        locations.length > 3
+          ? "Multiple locations listed. See the posting for eligibility."
+          : "",
       url,
       mode,
       stage: "To check",
@@ -557,9 +567,10 @@ async function act(a) {
   }
   if (a === "add") return job();
   if (a === "capture") {
-    const role = $("[name=keywords]").value,
-      location = $("[name=place]").value;
+    const role = $(".finder [name=keywords]").value,
+      location = $(".finder [name=place]").value;
     page = 0;
+    history.replaceState(null, "", location.pathname);
     render();
     return job({ role, location });
   }
