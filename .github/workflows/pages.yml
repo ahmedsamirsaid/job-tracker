@@ -1,7 +1,10 @@
-name: Publish Jobflow
+name: Daily job search and Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 8 * * *"
+      timezone: Africa/Cairo
   workflow_dispatch:
 permissions:
   contents: read
@@ -11,18 +14,48 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
+  collect:
+    if: github.event_name != 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: node --test scripts/collect.test.mjs
+      - run: node scripts/collect.mjs
+      - name: Save current openings and seen IDs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- public/jobs.json scripts/seen.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh public job openings"
+            git push origin HEAD:main
+          fi
   build:
+    needs: collect
+    if: always() && !cancelled() && github.ref == 'refs/heads/main' && (needs.collect.result == 'success' || github.event_name == 'push')
     runs-on: ubuntu-latest
     permissions:
       contents: read
       pages: read
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: node --test scripts/collect.test.mjs
       - run: node database.test.mjs
       - uses: actions/configure-pages@v6
       - run: npm run build

@@ -66,7 +66,7 @@ const select = (name, label, items, value) =>
   `<label>${label}<select name="${name}">${options(items, value)}</select></label>`;
 let state,
   db,
-  page = 0,
+  page = location.hash === "#jobs" ? 1 : 0,
   list = false,
   query = "",
   owner = "",
@@ -222,6 +222,18 @@ function job(j = {}) {
         id: j.id || crypto.randomUUID(),
         owner: +fields.owner,
       };
+      if (
+        item.leadId &&
+        db.jobs.some(
+          (x) =>
+            x.id !== item.id &&
+            x.owner === item.owner &&
+            (x.leadId === item.leadId ||
+              (leadUrl(x.url) === leadUrl(item.url) && item.url)),
+        )
+      )
+        throw Error("This member already tracks this posting.");
+      if (item.leadId && page === 1) leadFilters.member = String(item.owner);
       reset();
       await commit(
         {
@@ -297,9 +309,41 @@ function resume(r = {}) {
     r.id ? button("remove" + r.id, "Delete", Trash2, "danger") : "",
   );
 }
-function findJobs() {
-  $("#workspace").innerHTML =
-    `<div class="finder"><h2>Search job boards</h2>${input("keywords", "Job title or skills", "Software Engineer") + input("place", "Location", "Egypt")}<div id="sites"></div><p>Open a search, then paste a posting link into a new job.</p>${button("capture", "Add job", Plus, "primary")}</div>`;
+const leadFilters = {
+  keywords: "",
+  place: "",
+  arrangement: "",
+  period: "",
+  member: "0",
+  order: "Recommended",
+};
+let feed,
+  limit = 30;
+const publicOnly = () =>
+  !cloud && !state.revision && !db.jobs.length && location.hash === "#jobs";
+const leadRank = (j) =>
+  /\b(egypt|cairo|giza)\b/i.test(j.location)
+    ? 0
+    : j.mode === "Remote" &&
+        /\b(emea|africa|worldwide|anywhere|global)\b/i.test(j.location)
+      ? 1
+      : 2;
+function leadUrl(value) {
+  if (!URL.canParse(value)) return "";
+  const u = new URL(value);
+  u.hash = "";
+  for (const k of [...u.searchParams.keys()])
+    if (/^(utm_|gh_src|ref$|source$)/i.test(k)) u.searchParams.delete(k);
+  return u.href.replace(/\/$/, "");
+}
+async function findJobs() {
+  const root = $("#workspace");
+  if (publicOnly()) {
+    $("header").innerHTML =
+      '<div class="brand">Jobflow</div><a href="./">Open private board</a>';
+    $("main section").innerHTML = "<h1>Find jobs</h1>";
+  }
+  root.innerHTML = `<div id="openings"><p role="status">Checking openings…</p></div><details class="external"><summary>Search other job boards</summary><div class="finder">${input("keywords", "Job title or skills", "Software Engineer") + input("place", "Location", "Egypt")}<div id="sites"></div>${publicOnly() ? "" : button("capture", "Add job", Plus, "primary")}</div></details>`;
   function update() {
     const q = encodeURIComponent($("[name=keywords]").value),
       l = encodeURIComponent($("[name=place]").value);
@@ -317,6 +361,93 @@ function findJobs() {
   }
   $(".finder").oninput = update;
   update();
+  const box = $("#openings");
+  try {
+    const response = await fetch("./jobs.json", { cache: "no-cache" });
+    if (!response.ok) throw Error();
+    const data = await response.json();
+    if (!root.isConnected) return;
+    feed = data;
+    const total = Object.keys(feed.checks).length;
+    box.innerHTML = `<div class="feedmeta"><p>Checked ${esc(feed.checked)} · ${total - feed.failed.length} of ${total} employer boards updated</p>${feed.failed.length ? `<details><summary>Refresh issues (${feed.failed.length})</summary><p>Last known jobs retained where available. ${feed.failed.map(esc).join(", ")}</p></details>` : ""}<p>Check location and visa requirements on each posting. Remote roles may be country-specific.</p></div>
+   <form id="leadFilters">
+   ${input("keywords", "Role or company", leadFilters.keywords, "search", 'placeholder="AI, backend, Python…"')}
+   ${input("place", "Location", leadFilters.place, "search", 'placeholder="Egypt, EMEA, London…"')}
+   ${select("arrangement", "Work mode", [["", "All modes"], "Remote", "On-site", "Hybrid", "Unspecified"], leadFilters.arrangement)}
+   ${select(
+     "period",
+     "First found",
+     [
+       ["", "Any time"],
+       ["latest", "Latest day"],
+       ["week", "Past 7 days"],
+     ],
+     leadFilters.period,
+   )}
+   ${publicOnly() ? "" : select("member", "Track for", people(), leadFilters.member)}
+   </form><div class="leadsummary"><strong id="leadCount" role="status"></strong><select aria-label="Sort openings" id="leadSort">${options(["Recommended", "Recently found", "Recently posted"], leadFilters.order)}</select></div>
+   <div id="leads"></div><button id="nextLeads" type="button">Show more jobs</button>`;
+    const form = $("#leadFilters");
+    form.onsubmit = (e) => e.preventDefault();
+    form.oninput = () => {
+      Object.assign(leadFilters, Object.fromEntries(new FormData(form)));
+      limit = 30;
+      showLeads();
+    };
+    $("#leadSort").onchange = (e) => {
+      leadFilters.order = e.target.value;
+      limit = 30;
+      showLeads();
+    };
+    $("#nextLeads").onclick = () => {
+      limit += 30;
+      showLeads();
+    };
+    showLeads();
+  } catch {
+    box.innerHTML =
+      "<p>Could not load jobs. Try again or search other boards below.</p>" +
+      button("page1", "Retry");
+  }
+}
+function showLeads() {
+  const f = leadFilters;
+  const words = f.keywords.toLowerCase().trim().split(/\s+/);
+  const place = f.place.trim().toLowerCase();
+  const saved = db.jobs.filter((j) => j.owner === +f.member);
+  const ids = new Set(saved.map((j) => j.leadId).filter(Boolean)),
+    urls = new Set(saved.map((j) => leadUrl(j.url)).filter(Boolean));
+  const tracked = (j) => ids.has(j.id) || urls.has(leadUrl(j.url));
+  const jobs = feed.jobs.filter(
+    (j) =>
+      (!f.arrangement || f.arrangement === j.mode) &&
+      (!f.period ||
+        (f.period === "latest"
+          ? j.found === feed.checked
+          : Date.parse(feed.checked) - Date.parse(j.found) < 7 * 86400000)) &&
+      j.location.toLowerCase().includes(place) &&
+      words.every((w) => (j.role + " " + j.company).toLowerCase().includes(w)),
+  );
+  if (f.order === "Recommended") jobs.sort((a, b) => leadRank(a) - leadRank(b));
+  if (f.order === "Recently posted")
+    jobs.sort((a, b) => b.published.localeCompare(a.published));
+  $("#leadCount").textContent = jobs.length.toLocaleString() + " openings";
+  $("#leads").innerHTML =
+    jobs
+      .slice(0, limit)
+      .map((j) => {
+        const stale = feed.failed.includes(j.source);
+        const locations = j.location
+          .split(" · ")
+          .sort((a, b) => Number(/egypt/i.test(b)) - Number(/egypt/i.test(a)));
+        const loc =
+          locations.length > 3
+            ? `<details><summary>${esc(locations.slice(0, 2).join(" · "))} +${locations.length - 2} more</summary>${esc(locations.slice(2).join(" · "))}</details>`
+            : esc(j.location);
+        return `<div class="lead">${logo(j.company)}<div><strong>${esc(j.role)}</strong><p>${esc(j.company)} · ${esc(j.mode)}</p><div class="places">${loc}</div></div><div><p>${j.published ? "Posted " + esc(j.published) : "Posting date unknown"}</p><p>${stale ? "Last checked " + esc(feed.checks[j.source]) : "Found " + esc(j.found)}</p></div><div class="actions">${link(j.url, "Posting")}${publicOnly() ? "" : tracked(j) ? '<span class="tracked">Tracked</span>' : button("track:" + j.id, "Track", Plus)}</div></div>`;
+      })
+      .join("") || "<p>No matches. Try a broader role or location.</p>";
+  $("#nextLeads").hidden = jobs.length <= limit;
 }
 function settings() {
   panel(
@@ -377,6 +508,11 @@ function importFile(excel) {
 async function act(a) {
   if (a.startsWith("page")) {
     page = +a.slice(-1);
+    history.replaceState(
+      null,
+      "",
+      location.pathname + (page === 1 ? "#jobs" : ""),
+    );
     return render();
   }
   if (a === "sheet") {
@@ -403,6 +539,21 @@ async function act(a) {
     anchor.click();
     setTimeout(() => URL.revokeObjectURL(anchor.href), 1000);
     return;
+  }
+  if (a.startsWith("track:")) {
+    const lead = feed.jobs.find((j) => j.id === a.slice(6));
+    if (!lead || publicOnly()) return;
+    const { company, role, location, url, mode, id } = lead;
+    return job({
+      leadId: id,
+      company,
+      role,
+      location,
+      url,
+      mode,
+      stage: "To check",
+      owner: +leadFilters.member,
+    });
   }
   if (a === "add") return job();
   if (a === "capture") {
@@ -547,11 +698,12 @@ async function start() {
       !cloud &&
       !s.revision &&
       !s.data.jobs.length &&
+      location.hash !== "#jobs" &&
       !location.hash.startsWith("#launch=")
     ) {
       state = s;
       db = s.data;
-      main.innerHTML = `<div class="finder"><h1>Open your private board</h1><p>Open your team’s private link once in this browser. After that, this address will open your saved jobs. Anyone with the private link can read the initial snapshot.</p><form id="unlock"><label>Private link<input type="password" autocomplete="off" required placeholder="Paste the full private link"></label><button class="primary">Unlock board</button></form><p>Edits stay in this browser.</p><div class="actions">${button("sheet", "Import Excel", Upload)}<button type="button" id="blank">Start empty</button></div></div>`;
+      main.innerHTML = `<div class="finder"><h1>Open your private board</h1><a href="./#jobs">Browse public job openings</a><p>Open your team’s private link once in this browser. After that, this address will open your saved jobs. Anyone with the private link can read the initial snapshot.</p><form id="unlock"><label>Private link<input type="password" autocomplete="off" required placeholder="Paste the full private link"></label><button class="primary">Unlock board</button></form><p>Edits stay in this browser.</p><div class="actions">${button("sheet", "Import Excel", Upload)}<button type="button" id="blank">Start empty</button></div></div>`;
       $("#unlock").onsubmit = async (e) => {
         e.preventDefault();
         const value = $("#unlock input").value.trim().split("#unlock=").pop();
@@ -639,5 +791,6 @@ async function start() {
 start();
 
 window.addEventListener("hashchange", () => {
-  if (location.hash.startsWith("#unlock=")) location.reload();
+  if (location.hash.startsWith("#unlock=") || location.hash === "#jobs")
+    location.reload();
 });
