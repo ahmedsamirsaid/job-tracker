@@ -71,3 +71,44 @@ export async function save(data, revision) {
     "The board changed. Close this panel and reopen the job to retry.",
   );
 }
+
+// A URL fragment stays in the browser. Retain the board, never the key.
+export async function unlock(current, token) {
+  if (cloud) throw Error("Private links are disabled for cloud workspaces.");
+  if (!/^[A-Za-z0-9_-]{43}$/.test(token))
+    throw Error("Incomplete link. Open the full private link.");
+  const bytes = Uint8Array.from(
+    atob(token.replaceAll("-", "+").replaceAll("_", "/") + "="),
+    (c) => c.charCodeAt(0),
+  );
+  const key = await crypto.subtle.importKey("raw", bytes, "AES-GCM", false, [
+    "decrypt",
+  ]);
+  const response = await fetch("./board.bin", { cache: "no-store" });
+  if (!response.ok)
+    throw Error(
+      "Could not load the board. Reopen your private link when online.",
+    );
+  const payload = new Uint8Array(await response.arrayBuffer());
+  let data;
+  try {
+    const clear = await crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: payload.slice(0, 12) },
+      key,
+      payload.slice(12),
+    );
+    data = JSON.parse(new TextDecoder().decode(clear));
+  } catch {
+    throw Error("Unable to unlock. Check the private link and try again.");
+  }
+  if (current.data.unlocked) return current;
+  const existing = current.data;
+  if (
+    (existing.jobs.length || existing.resumes.length || current.revision > 0) &&
+    !confirm(
+      "Replace this browser’s saved board with the private snapshot? Cancel to keep your edits.",
+    )
+  )
+    return current;
+  return save({ ...data, unlocked: true }, current.revision);
+}

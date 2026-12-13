@@ -42,6 +42,6 @@ Run `node database.test.mjs` for a local PostgreSQL policy check with simulated 
 
 ## Open the private workbook on Pages
 
-[Visit Jobflow](https://ahmedsamirsaid.github.io/job-tracker/) and click **Import Excel** to load your own file. A fresh browser starts empty until you import.
+[Visit Jobflow](https://ahmedsamirsaid.github.io/job-tracker/) and click **Import Excel** to load your own file. Open the private link once per browser to decrypt the initial snapshot. The regular URL then reopens the saved board. Anyone with the link can read the snapshot. Keep it out of Git and share only with your teammate. Changes are browser-local. To revoke access to future snapshots, encrypt them with a fresh key. Previously downloaded copies cannot be revoked.
 
 You can also run `node launcher.mjs` alongside Job tracker.xlsx to generate Open-Jobflow.private.html. Open that file locally and click **Open my tracker**. It passes the workbook to the Pages tab in your browser on first use. It preserves a previously saved board. The generated HTML includes a full copy of the workbook. Keep it private. Regenerate it after spreadsheet changes and use Settings → Import Excel to deliberately replace existing data.

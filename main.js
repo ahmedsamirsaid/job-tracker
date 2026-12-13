@@ -35,7 +35,7 @@ import {
   siVercel,
 } from "simple-icons";
 import { empty, readExcel, stages } from "./data";
-import { cloud, load, save, login, logout } from "./store";
+import { cloud, load, save, login, logout, unlock } from "./store";
 const $ = (s) => document.querySelector(s),
   main = $("main"),
   dialog = $("dialog");
@@ -519,7 +519,16 @@ document.ondrop = (e) => {
 };
 async function start() {
   try {
-    const s = await load();
+    const token = new URLSearchParams(location.hash.slice(1)).get("unlock");
+    if (token !== null) history.replaceState(null, "", location.pathname);
+    let s = await load();
+    if (!cloud && token !== null) {
+      try {
+        s = await unlock(s, token);
+      } catch (e) {
+        notify(e.message);
+      }
+    }
     if (!s) {
       main.innerHTML = `<form class="finder"><h1>Jobflow</h1>${input("email", "Email", "", "email", "required") + input("password", "Password", "", "password", "required")}<button class="primary">Sign in</button></form>`;
       $(".finder").onsubmit = async (e) => {
@@ -534,6 +543,31 @@ async function start() {
       return;
     }
     validate(s.data);
+    if (
+      !cloud &&
+      !s.revision &&
+      !s.data.jobs.length &&
+      !location.hash.startsWith("#launch=")
+    ) {
+      state = s;
+      db = s.data;
+      main.innerHTML = `<div class="finder"><h1>Open your private board</h1><p>Open your team’s private link once in this browser. After that, this address will open your saved jobs. Anyone with the private link can read the initial snapshot.</p><form id="unlock"><label>Private link<input type="password" autocomplete="off" required placeholder="Paste the full private link"></label><button class="primary">Unlock board</button></form><p>Edits stay in this browser.</p><div class="actions">${button("sheet", "Import Excel", Upload)}<button type="button" id="blank">Start empty</button></div></div>`;
+      $("#unlock").onsubmit = async (e) => {
+        e.preventDefault();
+        const value = $("#unlock input").value.trim().split("#unlock=").pop();
+        try {
+          await unlock(s, value);
+          location.reload();
+        } catch (error) {
+          notify(error.message);
+        }
+      };
+      $("#blank").onclick = async () => {
+        await save(empty(), 0);
+        location.reload();
+      };
+      return;
+    }
     setState(s);
     if (!cloud && location.hash.startsWith("#launch=") && window.opener) {
       const nonce = location.hash.slice(8);
@@ -603,3 +637,7 @@ async function start() {
   }
 }
 start();
+
+window.addEventListener("hashchange", () => {
+  if (location.hash.startsWith("#unlock=")) location.reload();
+});
