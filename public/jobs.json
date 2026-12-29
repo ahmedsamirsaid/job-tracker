@@ -1,64 +1,97 @@
 {
-  "checked": "2026-12-28",
+  "checked": "2026-12-29",
   "checks": {
-    "ashby:cohere": "2026-12-28",
-    "ashby:deepl": "2026-12-28",
-    "ashby:elevenlabs": "2026-12-28",
-    "ashby:gitbook": "2026-12-28",
-    "ashby:langchain": "2026-12-28",
-    "ashby:linear": "2026-12-28",
-    "ashby:lovable": "2026-12-28",
-    "ashby:modal": "2026-12-28",
-    "ashby:n8n": "2026-12-28",
-    "ashby:notion": "2026-12-28",
-    "ashby:openai": "2026-12-28",
-    "ashby:perplexity": "2026-12-28",
-    "ashby:posthog": "2026-12-28",
-    "ashby:railway": "2026-12-28",
-    "ashby:ramp": "2026-12-28",
-    "ashby:render": "2026-12-28",
-    "ashby:replit": "2026-12-28",
-    "ashby:searchapi": "2026-12-28",
-    "ashby:sentry": "2026-12-28",
-    "ashby:supabase": "2026-12-28",
-    "ashby:zapier": "2026-12-28",
-    "greenhouse:airbnb": "2026-12-28",
-    "greenhouse:anthropic": "2026-12-28",
-    "greenhouse:asana": "2026-12-28",
-    "greenhouse:canonical": "2026-12-28",
-    "greenhouse:careem": "2026-12-28",
-    "greenhouse:cloudflare": "2026-12-28",
-    "greenhouse:coinbase": "2026-12-28",
-    "greenhouse:databricks": "2026-12-28",
-    "greenhouse:datadog": "2026-12-28",
-    "greenhouse:discord": "2026-12-28",
-    "greenhouse:duolingo": "2026-12-28",
-    "greenhouse:elastic": "2026-12-28",
-    "greenhouse:figma": "2026-12-28",
-    "greenhouse:gitlab": "2026-12-28",
-    "greenhouse:grafanalabs": "2026-12-28",
-    "greenhouse:mongodb": "2026-12-28",
-    "greenhouse:platformsh": "2026-12-28",
-    "greenhouse:reddit": "2026-12-28",
-    "greenhouse:scaleai": "2026-12-28",
-    "greenhouse:stripe": "2026-12-28",
-    "greenhouse:valtech": "2026-12-28",
-    "greenhouse:wikimedia": "2026-12-28",
-    "lever:binance": "2026-12-28",
-    "lever:palantir": "2026-12-28",
-    "lever:waabi": "2026-12-28",
-    "smartrecruiters:DeliveryHero": "2026-12-28",
-    "workable:arabicai": "2026-12-28",
-    "workable:flat6labs": "2026-12-28",
-    "workable:innovationteam": "2026-12-28",
-    "workable:integrant": "2026-12-28",
+    "ashby:cohere": "2026-12-29",
+    "ashby:deepl": "2026-12-29",
+    "ashby:elevenlabs": "2026-12-29",
+    "ashby:gitbook": "2026-12-29",
+    "ashby:langchain": "2026-12-29",
+    "ashby:linear": "2026-12-29",
+    "ashby:lovable": "2026-12-29",
+    "ashby:modal": "2026-12-29",
+    "ashby:n8n": "2026-12-29",
+    "ashby:notion": "2026-12-29",
+    "ashby:openai": "2026-12-29",
+    "ashby:perplexity": "2026-12-29",
+    "ashby:posthog": "2026-12-29",
+    "ashby:railway": "2026-12-29",
+    "ashby:ramp": "2026-12-29",
+    "ashby:render": "2026-12-29",
+    "ashby:replit": "2026-12-29",
+    "ashby:searchapi": "2026-12-29",
+    "ashby:sentry": "2026-12-29",
+    "ashby:supabase": "2026-12-29",
+    "ashby:zapier": "2026-12-29",
+    "greenhouse:airbnb": "2026-12-29",
+    "greenhouse:anthropic": "2026-12-29",
+    "greenhouse:asana": "2026-12-29",
+    "greenhouse:canonical": "2026-12-29",
+    "greenhouse:careem": "2026-12-29",
+    "greenhouse:cloudflare": "2026-12-29",
+    "greenhouse:coinbase": "2026-12-29",
+    "greenhouse:databricks": "2026-12-29",
+    "greenhouse:datadog": "2026-12-29",
+    "greenhouse:discord": "2026-12-29",
+    "greenhouse:duolingo": "2026-12-29",
+    "greenhouse:elastic": "2026-12-29",
+    "greenhouse:figma": "2026-12-29",
+    "greenhouse:gitlab": "2026-12-29",
+    "greenhouse:grafanalabs": "2026-12-29",
+    "greenhouse:mongodb": "2026-12-29",
+    "greenhouse:platformsh": "2026-12-29",
+    "greenhouse:reddit": "2026-12-29",
+    "greenhouse:scaleai": "2026-12-29",
+    "greenhouse:stripe": "2026-12-29",
+    "greenhouse:valtech": "2026-12-29",
+    "greenhouse:wikimedia": "2026-12-29",
+    "lever:binance": "2026-12-29",
+    "lever:palantir": "2026-12-29",
+    "lever:waabi": "2026-12-29",
+    "smartrecruiters:DeliveryHero": "2026-12-29",
+    "workable:arabicai": "2026-12-29",
+    "workable:flat6labs": "2026-12-29",
+    "workable:innovationteam": "2026-12-29",
+    "workable:integrant": "2026-12-29",
     "workable:robusta": "2026-12-17",
-    "workable:tawantech": "2026-12-28"
+    "workable:tawantech": "2026-12-29"
   },
   "failed": [
     "workable:robusta"
   ],
   "jobs": [
+    {
+      "id": "24522751ea470f4409181a1c",
+      "source": "ashby:perplexity",
+      "company": "Perplexity",
+      "role": "Member of Technical Staff (AI Software Engineer, Agent Engine)",
+      "location": "San Francisco",
+      "mode": "Unspecified",
+      "url": "https://jobs.ashbyhq.com/Perplexity/941866a9-b1aa-4b2d-ba21-91b8e07c68d4",
+      "published": "2026-12-29",
+      "found": "2026-12-29"
+    },
+    {
+      "id": "dcfa56b5d21a033a50b893be",
+      "source": "greenhouse:cloudflare",
+      "company": "Cloudflare",
+      "role": "Principal Data Center Design Engineer",
+      "location": "Hybrid",
+      "mode": "Hybrid",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/8518255?gh_jid=8518255",
+      "published": "2026-12-29",
+      "found": "2026-12-29"
+    },
+    {
+      "id": "8a557bff24c06149c380c3e9",
+      "source": "ashby:perplexity",
+      "company": "Perplexity",
+      "role": "Member of Technical Staff (Software Engineer, AI Policy and Strategic Initiatives)",
+      "location": "San Francisco · Washington D.C.",
+      "mode": "Unspecified",
+      "url": "https://jobs.ashbyhq.com/Perplexity/7e730968-12e8-44b6-a8d6-2b9dbfeff725",
+      "published": "2026-12-28",
+      "found": "2026-12-29"
+    },
     {
       "id": "8b5740f146ad0962d80442b0",
       "source": "greenhouse:mongodb",
@@ -276,17 +309,6 @@
       "location": "New York City, New York",
       "mode": "Unspecified",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8997347002",
-      "published": "2026-12-22",
-      "found": "2026-12-23"
-    },
-    {
-      "id": "3cf5eadd3e107e5bcdef125c",
-      "source": "greenhouse:valtech",
-      "company": "Valtech",
-      "role": "Data Engineer",
-      "location": "United States - Remote",
-      "mode": "Remote",
-      "url": "https://job-boards.eu.greenhouse.io/valtech/jobs/5087507101",
       "published": "2026-12-22",
       "found": "2026-12-23"
     },
@@ -984,61 +1006,6 @@
       "found": "2026-12-19"
     },
     {
-      "id": "02a4be9cc8d76125b30d99b3",
-      "source": "greenhouse:grafanalabs",
-      "company": "Grafana Labs",
-      "role": "Staff AI Engineer, Grafana AI/ML | Sweden | Remote",
-      "location": "Sweden (Remote)",
-      "mode": "Remote",
-      "url": "https://job-boards.greenhouse.io/grafanalabs/jobs/6278542004",
-      "published": "2026-12-02",
-      "found": "2026-12-19"
-    },
-    {
-      "id": "13cb21a2155f28d10a9b78e4",
-      "source": "greenhouse:grafanalabs",
-      "company": "Grafana Labs",
-      "role": "Staff AI Engineer, Grafana AI/ML | United Kingdom | Remote",
-      "location": "United Kingdom (Remote)",
-      "mode": "Remote",
-      "url": "https://job-boards.greenhouse.io/grafanalabs/jobs/6278552004",
-      "published": "2026-12-02",
-      "found": "2026-12-19"
-    },
-    {
-      "id": "4c941ad6862e138bcca31e39",
-      "source": "greenhouse:grafanalabs",
-      "company": "Grafana Labs",
-      "role": "Staff AI Engineer, Grafana AI/ML | Ireland | Remote",
-      "location": "Republic of Ireland (Remote)",
-      "mode": "Remote",
-      "url": "https://job-boards.greenhouse.io/grafanalabs/jobs/6278548004",
-      "published": "2026-12-02",
-      "found": "2026-12-19"
-    },
-    {
-      "id": "caf509dc05a66e0d27b4f762",
-      "source": "greenhouse:grafanalabs",
-      "company": "Grafana Labs",
-      "role": "Staff AI Engineer, Grafana AI/ML | Spain | Remote",
-      "location": "Spain (Remote)",
-      "mode": "Remote",
-      "url": "https://job-boards.greenhouse.io/grafanalabs/jobs/6278549004",
-      "published": "2026-12-02",
-      "found": "2026-12-19"
-    },
-    {
-      "id": "ff4303400e12c3a80186ea04",
-      "source": "greenhouse:grafanalabs",
-      "company": "Grafana Labs",
-      "role": "Staff AI Engineer, Grafana AI/ML | Germany | Remote",
-      "location": "Germany (Remote)",
-      "mode": "Remote",
-      "url": "https://job-boards.greenhouse.io/grafanalabs/jobs/6278546004",
-      "published": "2026-12-02",
-      "found": "2026-12-19"
-    },
-    {
       "id": "7333ea9dc2415c2f43813590",
       "source": "ashby:supabase",
       "company": "Supabase",
@@ -1422,6 +1389,28 @@
       "url": "https://jobs.lever.co/palantir/a20e5085-3a36-497e-bf09-11de7f3cb87e",
       "published": "",
       "found": "2026-12-17"
+    },
+    {
+      "id": "823156d6aa6dd4ff1ef047e0",
+      "source": "ashby:elevenlabs",
+      "company": "ElevenLabs",
+      "role": "Full-Stack Engineer (Front-End Leaning) - Poland",
+      "location": "Poland · Warsaw",
+      "mode": "Remote",
+      "url": "https://jobs.ashbyhq.com/ElevenLabs/ee02db36-19e1-4a0c-9b74-4cc8cda524df",
+      "published": "2026-12-28",
+      "found": "2026-12-16"
+    },
+    {
+      "id": "861fef147072badd45e8316c",
+      "source": "ashby:elevenlabs",
+      "company": "ElevenLabs",
+      "role": "Full-Stack Engineer (Backend Leaning) - Poland",
+      "location": "Poland · Warsaw",
+      "mode": "Remote",
+      "url": "https://jobs.ashbyhq.com/ElevenLabs/777342d9-9256-4227-8aaa-8bd8e4b6a08b",
+      "published": "2026-12-28",
+      "found": "2026-12-16"
     },
     {
       "id": "0ec94b2d4d9808518fdeb82e",
@@ -2183,6 +2172,17 @@
       "found": "2026-12-15"
     },
     {
+      "id": "50854b5f6db22ba40cc98ef4",
+      "source": "ashby:perplexity",
+      "company": "Perplexity",
+      "role": "Member of Technical Staff (Secure Intelligence Institute)",
+      "location": "San Francisco",
+      "mode": "Unspecified",
+      "url": "https://jobs.ashbyhq.com/Perplexity/27fd5ab3-472e-42c8-b7b0-2526d42507a5",
+      "published": "2026-12-28",
+      "found": "2026-12-13"
+    },
+    {
       "id": "c5daec450dd4db8e9177acda",
       "source": "ashby:cohere",
       "company": "Cohere",
@@ -2370,17 +2370,6 @@
       "found": "2026-12-13"
     },
     {
-      "id": "935124023547a98d857d8e62",
-      "source": "ashby:perplexity",
-      "company": "Perplexity",
-      "role": "Member of Technical Staff (AI Software Engineer, Agent Engine)",
-      "location": "San Francisco",
-      "mode": "Unspecified",
-      "url": "https://jobs.ashbyhq.com/Perplexity/a095d600-f2a8-456b-bfc5-a6767be0a90b",
-      "published": "2026-12-11",
-      "found": "2026-12-13"
-    },
-    {
       "id": "9ef110253d60e03663a422d9",
       "source": "greenhouse:reddit",
       "company": "Reddit",
@@ -2399,17 +2388,6 @@
       "location": "Berlin, Germany",
       "mode": "Hybrid",
       "url": "https://jobs.smartrecruiters.com/DeliveryHero/744000166641189",
-      "published": "2026-12-11",
-      "found": "2026-12-13"
-    },
-    {
-      "id": "aaab7d3555f8605a1506ee75",
-      "source": "ashby:perplexity",
-      "company": "Perplexity",
-      "role": "Member of Technical Staff (Software Engineer, AI Policy and Strategic Initiatives)",
-      "location": "San Francisco · Washington D.C.",
-      "mode": "Unspecified",
-      "url": "https://jobs.ashbyhq.com/Perplexity/db7270c8-3eeb-45aa-b759-b65b9638c4a0",
       "published": "2026-12-11",
       "found": "2026-12-13"
     },
@@ -4218,17 +4196,6 @@
       "found": "2026-12-13"
     },
     {
-      "id": "50854b5f6db22ba40cc98ef4",
-      "source": "ashby:perplexity",
-      "company": "Perplexity",
-      "role": "Member of Technical Staff (Secure Intelligence Institute)",
-      "location": "San Francisco",
-      "mode": "Unspecified",
-      "url": "https://jobs.ashbyhq.com/Perplexity/27fd5ab3-472e-42c8-b7b0-2526d42507a5",
-      "published": "2026-11-30",
-      "found": "2026-12-13"
-    },
-    {
       "id": "6aaaed1b05bf3249b9d4f88b",
       "source": "smartrecruiters:DeliveryHero",
       "company": "Delivery Hero",
@@ -4797,17 +4764,6 @@
       "location": "United States",
       "mode": "Unspecified",
       "url": "https://careers.airbnb.com/positions/8411254?gh_jid=8411254",
-      "published": "2026-11-23",
-      "found": "2026-12-13"
-    },
-    {
-      "id": "6a07b04c4fd614f43995602c",
-      "source": "greenhouse:stripe",
-      "company": "Stripe",
-      "role": "Staff Offensive Security Engineer, Proactive threat",
-      "location": "Remote - US",
-      "mode": "Remote",
-      "url": "https://stripe.com/jobs/search?gh_jid=8399913",
       "published": "2026-11-23",
       "found": "2026-12-13"
     },
@@ -8310,17 +8266,6 @@
       "found": "2026-12-13"
     },
     {
-      "id": "361b72dcca06bbae8867fdb4",
-      "source": "greenhouse:cloudflare",
-      "company": "Cloudflare",
-      "role": "Data Center Design Engineer",
-      "location": "Hybrid",
-      "mode": "Hybrid",
-      "url": "https://boards.greenhouse.io/cloudflare/jobs/8227832?gh_jid=8227832",
-      "published": "2026-11-02",
-      "found": "2026-12-13"
-    },
-    {
       "id": "412929ae0c7764589dd9ff1e",
       "source": "ashby:elevenlabs",
       "company": "ElevenLabs",
@@ -10213,17 +10158,6 @@
       "found": "2026-12-13"
     },
     {
-      "id": "1e80d18493454af43e48fc6c",
-      "source": "greenhouse:reddit",
-      "company": "Reddit",
-      "role": "Analytics Engineer",
-      "location": "Remote - United States",
-      "mode": "Remote",
-      "url": "https://job-boards.greenhouse.io/reddit/jobs/8282760",
-      "published": "2026-10-14",
-      "found": "2026-12-13"
-    },
-    {
       "id": "2503ff9203c584d81d8b514c",
       "source": "greenhouse:stripe",
       "company": "Stripe",
@@ -12102,28 +12036,6 @@
       "mode": "Remote",
       "url": "https://jobs.ashbyhq.com/openai/186bf7d1-0531-47fc-8e81-4429cbd3b5cb",
       "published": "2026-09-28",
-      "found": "2026-12-13"
-    },
-    {
-      "id": "e2abbe3734702e94053f04ec",
-      "source": "greenhouse:mongodb",
-      "company": "MongoDB",
-      "role": "Software Engineer 3 - Enterprise Architecture",
-      "location": "Gurugram",
-      "mode": "Unspecified",
-      "url": "https://www.mongodb.com/careers/job/?gh_jid=8221290",
-      "published": "2026-09-28",
-      "found": "2026-12-13"
-    },
-    {
-      "id": "28e1b062bdfa0d465df499b9",
-      "source": "greenhouse:stripe",
-      "company": "Stripe",
-      "role": "Offensive Security Engineer",
-      "location": "US - Remote",
-      "mode": "Remote",
-      "url": "https://stripe.com/jobs/search?gh_jid=8233889",
-      "published": "2026-09-25",
       "found": "2026-12-13"
     },
     {
@@ -15273,17 +15185,6 @@
       "found": "2026-12-13"
     },
     {
-      "id": "f6da44d456798a6700b24306",
-      "source": "greenhouse:reddit",
-      "company": "Reddit",
-      "role": "Senior Data Scientist, Ads",
-      "location": "Remote - United States",
-      "mode": "Remote",
-      "url": "https://job-boards.greenhouse.io/reddit/jobs/8104403",
-      "published": "2026-08-12",
-      "found": "2026-12-13"
-    },
-    {
       "id": "f810c9f24c72e57c6cf4db91",
       "source": "greenhouse:duolingo",
       "company": "Duolingo",
@@ -15292,17 +15193,6 @@
       "mode": "Unspecified",
       "url": "https://careers.duolingo.com/jobs/8702288002?gh_jid=8702288002",
       "published": "2026-08-12",
-      "found": "2026-12-13"
-    },
-    {
-      "id": "150d6df799ba494d6fe65df2",
-      "source": "greenhouse:stripe",
-      "company": "Stripe",
-      "role": "Staff Software Engineer, Risk Engineering",
-      "location": "Toronto",
-      "mode": "Unspecified",
-      "url": "https://stripe.com/jobs/search?gh_jid=8120494",
-      "published": "2026-08-11",
       "found": "2026-12-13"
     },
     {
@@ -15548,17 +15438,6 @@
       "found": "2026-12-13"
     },
     {
-      "id": "989517c0d23a0f63409b50a4",
-      "source": "greenhouse:stripe",
-      "company": "Stripe",
-      "role": "Software Engineer, Vulnerability Management",
-      "location": "US - Remote",
-      "mode": "Remote",
-      "url": "https://stripe.com/jobs/search?gh_jid=8089353",
-      "published": "2026-08-05",
-      "found": "2026-12-13"
-    },
-    {
       "id": "42a3dafe80955f9c64f60006",
       "source": "ashby:openai",
       "company": "OpenAI",
@@ -15588,17 +15467,6 @@
       "location": "London",
       "mode": "On-site",
       "url": "https://jobs.ashbyhq.com/lovable/6971bf2b-5873-4817-b886-ad6d63358a71",
-      "published": "2026-08-03",
-      "found": "2026-12-13"
-    },
-    {
-      "id": "c1d2ff8ed1a59b8114b40dc5",
-      "source": "greenhouse:reddit",
-      "company": "Reddit",
-      "role": "Staff Data Scientist - Ads Measurement, Signals, Privacy",
-      "location": "Remote - Ontario, Canada",
-      "mode": "Remote",
-      "url": "https://job-boards.greenhouse.io/reddit/jobs/8103609",
       "published": "2026-08-03",
       "found": "2026-12-13"
     },
@@ -16183,17 +16051,6 @@
       "mode": "Unspecified",
       "url": "https://jobs.elastic.co/jobs?gh_jid=8066491&gh_jid=8066491",
       "published": "2026-07-20",
-      "found": "2026-12-13"
-    },
-    {
-      "id": "0f76283966e526719b4a8817",
-      "source": "greenhouse:reddit",
-      "company": "Reddit",
-      "role": "Staff Data Scientist - Ads Measurement, Signals, Privacy",
-      "location": "Remote - United States",
-      "mode": "Remote",
-      "url": "https://job-boards.greenhouse.io/reddit/jobs/8072076",
-      "published": "2026-07-17",
       "found": "2026-12-13"
     },
     {
@@ -17055,17 +16912,6 @@
       "found": "2026-12-13"
     },
     {
-      "id": "07b5f23a20de5e6ffcd022a9",
-      "source": "greenhouse:databricks",
-      "company": "Databricks",
-      "role": "Sr. Forward Deployed Engineer (FDE) - Financial Services",
-      "location": "Charlotte, North Carolina",
-      "mode": "Unspecified",
-      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8592951002",
-      "published": "2026-06-22",
-      "found": "2026-12-13"
-    },
-    {
       "id": "177a398f05cde189067dae9b",
       "source": "ashby:searchapi",
       "company": "SearchApi",
@@ -17073,39 +16919,6 @@
       "location": "Remote - Lithuania · Remote - North Macedonia · Remote - Canada · Remote - Israel · Remote · Remote - Croatia · Remote - Argentina · Remote - Italy · Remote - Sweden · Remote - Luxembourg · Remote - Portugal · Remote - Latvia · Remote - Hong Kong · Remote - Romania · Remote - Egypt · Remote - Denmark · Remote - Colombia · Remote - Costa Rica · Remote - Germany · Remote - Australia · Remote - Norway · Remote - Cyprus · Remote - Philippines · Remote - New Zealand · Remote - Poland · Remote - Hungary · Remote - Moldova · Remote - Estonia · Remote - Chile · Remote - Brazil · Remote - Malaysia · Remote - Kazakhstan · Remote - Slovakia · Remote - Vietnam · Remote - Netherlands · Remote - Japan · Remote - France · Remote - United Kingdom · Remote - Turkey · Remote - Bulgaria · Remote - Uruguay · Remote - Iceland · Remote - South Korea · Remote - South Africa · Remote - Czech Republic · Remote - Greece · Remote - Taiwan · Remote - Finland · Remote - Slovenia · Remote - Albania · Remote - Austria · Remote - Belgium · Remote - Malta · Remote - Mexico · Remote - Georgia · Remote - Ireland · Remote - Serbia · Remote - Spain · Remote - Singapore",
       "mode": "Remote",
       "url": "https://jobs.ashbyhq.com/SearchApi/f0bf74e7-12bc-4daf-94c2-6fb7b53a3132",
-      "published": "2026-06-22",
-      "found": "2026-12-13"
-    },
-    {
-      "id": "326772be1dde7b653c34ed2b",
-      "source": "greenhouse:databricks",
-      "company": "Databricks",
-      "role": "Sr. Forward Deployed Engineer (FDE) - Financial Services",
-      "location": "Chicago, Illinois",
-      "mode": "Unspecified",
-      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8592938002",
-      "published": "2026-06-22",
-      "found": "2026-12-13"
-    },
-    {
-      "id": "34002e298abc577a6e139347",
-      "source": "greenhouse:databricks",
-      "company": "Databricks",
-      "role": "Sr. Forward Deployed Engineer (FDE) - Financial Services",
-      "location": "Central - United States",
-      "mode": "Unspecified",
-      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8438791002",
-      "published": "2026-06-22",
-      "found": "2026-12-13"
-    },
-    {
-      "id": "4558cb1fea33cc09c0513ef2",
-      "source": "greenhouse:databricks",
-      "company": "Databricks",
-      "role": "Sr. Forward Deployed Engineer (FDE) - Financial Services",
-      "location": "Dallas, Texas",
-      "mode": "Unspecified",
-      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8592928002",
       "published": "2026-06-22",
       "found": "2026-12-13"
     },
@@ -17143,50 +16956,6 @@
       "found": "2026-12-13"
     },
     {
-      "id": "8817bbd6a2354fb9ace80bff",
-      "source": "greenhouse:databricks",
-      "company": "Databricks",
-      "role": "Sr. Forward Deployed Engineer (FDE) - Financial Services",
-      "location": "New York City, New York",
-      "mode": "Unspecified",
-      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8592942002",
-      "published": "2026-06-22",
-      "found": "2026-12-13"
-    },
-    {
-      "id": "ae03ef158bb93958c37c2bd0",
-      "source": "greenhouse:databricks",
-      "company": "Databricks",
-      "role": "Sr. Forward Deployed Engineer (FDE) - Financial Services",
-      "location": "Boston, Massachusetts",
-      "mode": "Unspecified",
-      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8592937002",
-      "published": "2026-06-22",
-      "found": "2026-12-13"
-    },
-    {
-      "id": "bd54fd3d626011daaf675c93",
-      "source": "greenhouse:databricks",
-      "company": "Databricks",
-      "role": "Sr. Forward Deployed Engineer (FDE) - Financial Services",
-      "location": "Atlanta, Georgia",
-      "mode": "Unspecified",
-      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8592908002",
-      "published": "2026-06-22",
-      "found": "2026-12-13"
-    },
-    {
-      "id": "cafb272f81c52477441e2e9f",
-      "source": "greenhouse:databricks",
-      "company": "Databricks",
-      "role": "Sr. Forward Deployed Engineer (FDE) - Financial Services",
-      "location": "Philadelphia, Pennsylvania",
-      "mode": "Unspecified",
-      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8592939002",
-      "published": "2026-06-22",
-      "found": "2026-12-13"
-    },
-    {
       "id": "f8057d926f26e90e3b8d9943",
       "source": "workable:integrant",
       "company": "Integrant",
@@ -17194,17 +16963,6 @@
       "location": "Cairo, Egypt",
       "mode": "Unspecified",
       "url": "https://apply.workable.com/j/75E94A43B5",
-      "published": "2026-06-22",
-      "found": "2026-12-13"
-    },
-    {
-      "id": "f81390ebb71d53e48034023b",
-      "source": "greenhouse:databricks",
-      "company": "Databricks",
-      "role": "Sr. Forward Deployed Engineer (FDE) - Financial Services",
-      "location": "Washington, D.C.",
-      "mode": "Unspecified",
-      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8592952002",
       "published": "2026-06-22",
       "found": "2026-12-13"
     },
